@@ -10,7 +10,7 @@ class FileNameSanitizerTest {
     @Test
     fun `rejects path traversal and directory separators`() {
         assertFalse(FileNameSanitizer.isSafeFileName("../secret.txt"))
-        assertFalse(FileNameSanitizer.isSafeFileName("..\system.apk"))
+        assertFalse(FileNameSanitizer.isSafeFileName("..\\system.apk"))
         assertFalse(FileNameSanitizer.isSafeFileName("sub/file.pdf"))
         assertTrue(FileNameSanitizer.isSafeFileName("Vacation_Photo_2026.jpg"))
     }

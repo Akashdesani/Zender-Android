@@ -15,7 +15,7 @@ class TransferProtocolFrameTest {
     fun `writes and reads versioned control frame accurately`() {
         val baos = ByteArrayOutputStream()
         val dataOut = DataOutputStream(baos)
-        val samplePayload = "{"fileId":"f1","sizeBytes":1048576}".toByteArray(Charsets.UTF_8)
+        val samplePayload = """{"fileId":"f1","sizeBytes":1048576}""".toByteArray(Charsets.UTF_8)
 
         TransferProtocolFrame.writeFrame(
             output = dataOut,
