@@ -83,8 +83,7 @@ enum class ZenderErrorCode(
 
     fun formattedMessage(includeGujarati: Boolean = true): String {
         return if (includeGujarati) {
-            "$englishMessage
-($gujaratiMessage)"
+            "$englishMessage\n($gujaratiMessage)"
         } else {
             englishMessage
         }

@@ -76,8 +76,8 @@ class LocalHotspotController @Inject constructor(
                             displayOnlyPassphrase = pass,
                             hostGatewayIp = gatewayIp,
                             port = WifiDirectController.DEFAULT_TRANSFER_PORT,
-                            manualJoinInstructions = "1. On the second phone, open Android Wi-Fi Settings and join SSID '$ssid' using the on-screen passphrase (never embedded in QR).
-2. Once connected to the local hotspot, scan the Zender QR code or enter $gatewayIp:${WifiDirectController.DEFAULT_TRANSFER_PORT}."
+                            manualJoinInstructions = """1. On the second phone, open Android Wi-Fi Settings and join SSID '$ssid' using the on-screen passphrase (never embedded in QR).
+2. Once connected to the local hotspot, scan the Zender QR code or enter $gatewayIp:${WifiDirectController.DEFAULT_TRANSFER_PORT}."""
                         )
                     }
 

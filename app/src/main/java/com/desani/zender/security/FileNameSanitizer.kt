@@ -9,8 +9,8 @@ import java.io.File
  */
 object FileNameSanitizer {
 
-    private val ILLEGAL_CHARS_REGEX = Regex("[\\/:*?"<>|\u0000-\u001F]")
-    private val TRAVERSAL_SEGMENT_REGEX = Regex("(^|[\\/])\.\.([\\/]|$)")
+    private val ILLEGAL_CHARS_REGEX = Regex("""[\\/:*?"<>|\u0000-\u001F]""")
+    private val TRAVERSAL_SEGMENT_REGEX = Regex("""(^|[/\\])\.\.([/\\]|$)""")
 
     fun isSafeFileName(rawName: String): Boolean {
         if (rawName.isBlank()) return false
@@ -45,7 +45,7 @@ object FileNameSanitizer {
         if (rawRelativePath.isBlank()) return ""
         if (TRAVERSAL_SEGMENT_REGEX.containsMatchIn(rawRelativePath)) return ""
         val segments = rawRelativePath
-            .replace('\', '/')
+            .replace('\\', '/')
             .split('/')
             .map { sanitizeFileName(it, "") }
             .filter { it.isNotEmpty() && it != "." && it != ".." }

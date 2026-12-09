@@ -185,8 +185,7 @@ fun QrPairingConfirmationDialog(
                 Text("Method: ${payload.connectionMethod.displayName}")
                 Text("Endpoint: ${payload.hostAddress}:${payload.port}")
                 Text(
-                    text = "TLS Cert SHA-256:
-${payload.tlsCertSha256Fingerprint.chunked(16).joinToString(" ")}",
+                    text = "TLS Cert SHA-256:\n${payload.tlsCertSha256Fingerprint.chunked(16).joinToString(" ")}",
                     style = MaterialTheme.typography.labelSmall
                 )
                 Spacer(modifier = Modifier.height(4.dp))
@@ -233,8 +232,7 @@ fun IncomingFileOfferDialog(
                 Text("File: ${req.fileName}")
                 Text("Size: ${FormatUtils.formatFileSize(req.fileSizeBytes)} (${req.mimeType})")
                 Text(
-                    text = "Expected SHA-256:
-${req.expectedSha256.take(32)}...",
+                    text = "Expected SHA-256:\n${req.expectedSha256.take(32)}...",
                     style = MaterialTheme.typography.labelSmall
                 )
                 Text(

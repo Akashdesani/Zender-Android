@@ -146,8 +146,7 @@ class ZenderMainViewModel @Inject constructor(
     fun postError(errorCode: ZenderErrorCode, customDetail: String? = null) {
         val includeGujarati = settings.value.showBilingualErrors
         val formatted = errorCode.formattedMessage(includeGujarati) +
-            (if (!customDetail.isNullOrBlank()) "
-$customDetail" else "")
+            (if (!customDetail.isNullOrBlank()) "\n$customDetail" else "")
         _activeBannerError.value = formatted
         appendNotification(
             title = errorCode.name.replace('_', ' '),

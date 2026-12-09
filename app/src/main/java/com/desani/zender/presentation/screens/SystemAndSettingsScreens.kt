@@ -313,8 +313,7 @@ fun SettingsScreen(
                             Text("Save Display Name")
                         }
                         Text(
-                            text = "Default Download Directory:
-${settings.defaultDownloadUri}",
+                            text = "Default Download Directory:\n${settings.defaultDownloadUri}",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
