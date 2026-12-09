@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zender_blue">#FF2563EB</color>
+    <color name="zender_indigo">#FF4F46E5</color>
+    <color name="zender_purple">#FF7C3AED</color>
+    <color name="zender_dark_bg">#FF0B0F19</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

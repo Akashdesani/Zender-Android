@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zender</string>
+    <string name="app_tagline">Offline High-Speed Secure Android File Sharing</string>
+    <string name="developer_name">Akash Desani</string>
+    <string name="notification_channel_name">Zender Active Transfers</string>
+    <string name="notification_channel_desc">Displays real-time progress and controls for active offline file transfers</string>
+    <string name="action_cancel_transfer">Cancel Transfer</string>
+    <string name="action_pause_transfer">Pause</string>
+    <string name="action_resume_transfer">Resume</string>
+</resources>
