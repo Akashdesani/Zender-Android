@@ -24,69 +24,101 @@ jobs:
     name: Build Zender Debug APK
     runs-on: ubuntu-latest
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
     steps:
 
-      # 1. Download Project
+      # 1. Checkout Project
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      # 2. Setup Java
+      # 2. Setup Java 17
       - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      # 3. Setup Android SDK
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-
-      # 4. Install Android SDK Packages Separately
-      - name: Install Android SDK Components
+      # 3. Find Preinstalled Android SDK Manager
+      - name: Find Android SDK Manager
+        shell: bash
         run: |
-          sdkmanager --install "platform-tools"
-          sdkmanager --install "platforms;android-35"
-          sdkmanager --install "build-tools;35.0.0"
+          set -e
 
-      # 5. Verify Android SDK
+          echo "Android SDK: $ANDROID_HOME"
+
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" \
+            -type f -name sdkmanager | sort -V | tail -n 1)
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERROR: Android SDK Manager not found"
+            exit 1
+          fi
+
+          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+
+          echo "Found SDK Manager:"
+          echo "$SDKMANAGER"
+
+      # 4. Accept Android SDK Licenses
+      - name: Accept Android SDK Licenses
+        shell: bash
+        run: |
+          yes | "$SDKMANAGER" --licenses --sdk_root="$ANDROID_HOME" || true
+
+      # 5. Install SDK Packages Separately
+      - name: Install Android SDK Components
+        shell: bash
+        run: |
+          set -e
+
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
+            --install "platform-tools"
+
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
+            --install "platforms;android-35"
+
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
+            --install "build-tools;35.0.0"
+
+      # 6. Verify SDK
       - name: Verify Android SDK
         run: |
-          echo "Android SDK:"
-          echo "$ANDROID_HOME"
-          sdkmanager --list_installed
+          echo "Checking Android SDK..."
+          test -d "$ANDROID_HOME/platforms/android-35"
+          test -d "$ANDROID_HOME/build-tools/35.0.0"
+          test -d "$ANDROID_HOME/platform-tools"
+          echo "Android SDK verification successful"
 
-      # 6. Setup Gradle 8.9
-      - name: Setup Gradle
+      # 7. Setup Gradle 8.9
+      - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      # 7. Verify Environment
+      # 8. Verify Build Environment
       - name: Verify Java and Gradle
         run: |
           java -version
           gradle --version
 
-      # 8. Build APK
-      - name: Build Debug APK
+      # 9. Build and Test
+      - name: Build Zender APK and Run Unit Tests
         run: |
-          gradle --no-daemon clean assembleDebug
+          gradle --no-daemon clean testDebugUnitTest assembleDebug
 
-      # 9. Upload APK
-      - name: Upload Zender APK
+      # 10. Upload Debug APK
+      - name: Upload Zender Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: Zender-Debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
-
-      # 10. Run Unit Tests
-      - name: Run Unit Tests
-        run: |
-          gradle --no-daemon testDebugUnitTest
 
       # 11. Upload Test Reports
       - name: Upload Test Reports
